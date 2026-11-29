@@ -9,7 +9,6 @@
   background-position: center top;
   background-repeat: no-repeat;
   background-size: 100% auto; /* the whole gateway always spans the full width */
-  border-bottom: 1px solid rgba(194, 130, 39, 0.25);
   box-shadow: 0 8px 28px rgba(0, 0, 0, 0.16);
 }
 
@@ -17,5 +16,12 @@
 @media (max-width: 640px) {
   .site-header {
     background-image: url("/assets/torana-header-gold-mobile.svg");
+  }
+
+  /* Header height follows the artwork (5:1), so the pillars stand on the bottom border */
+  .site-header > nav {
+    min-height: clamp(64px, 20vw, 96px);
+    padding-top: 0;
+    padding-bottom: 0;
   }
 }
