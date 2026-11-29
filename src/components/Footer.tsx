@@ -1,9 +1,13 @@
 
+"use client";
+
 import {
   SiInstagram,
   SiYoutube,
   SiFacebook,
 } from "react-icons/si";
+
+import "./Footer.css";
 
 const socialLinks = [
   {
@@ -25,11 +29,14 @@ const socialLinks = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-line bg-bg py-6 text-muted">
-      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-5 px-6 md:flex-row lg:px-12">
+    <footer className="site-footer">
+      <div className="footer-inner">
 
-        {/* SOCIAL MEDIA ICONS AND EMAIL */}
-        <div className="flex flex-wrap items-center justify-center gap-6">
+        {/* SOCIAL MEDIA AND EMAIL */}
+        <nav
+          className="footer-links"
+          aria-label="Social and contact"
+        >
           {socialLinks.map((social) => {
             const Icon = social.icon;
 
@@ -40,24 +47,24 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={social.name}
-                className="transition-colors duration-300 hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
               >
-                <Icon size={23} />
+                <Icon />
               </a>
             );
           })}
 
-            <a
-              href="mailto:p.srijith2004@gmail.com"
-              className="text-sm tracking-wide transition-colors duration-300 hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
-            >
-              p.srijith2004@gmail.com
-            </a>
-        </div>
+          <a
+            className="footer-mail"
+            href="mailto:p.srijith2004@gmail.com"
+          >
+            p.srijith2004@gmail.com
+          </a>
+        </nav>
 
         {/* COPYRIGHT */}
-        <p className="text-xs tracking-wide text-muted/80">
-          © {new Date().getFullYear()} Srijith Poosarla. All rights reserved.
+        <p className="footer-copy">
+          © {new Date().getFullYear()} Srijith Poosarla.
+          All rights reserved.
         </p>
 
       </div>

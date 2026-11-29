@@ -1,0 +1,66 @@
+/* ─────────────────────────────────────────────────────────
+   Padma–hamsa footer relief · Srijith Poosarla
+   Palette: espresso #161210 · champagne #F2EBE0 · moss #262E22 · amber #C28227
+   Asset: footer-relief-moss.svg (1440×150, tiles horizontally)
+   ───────────────────────────────────────────────────────── */
+.site-footer {
+  --relief-h: 150px;
+  --relief-opacity: 1;       /* 0.2–1: fades relief + footer fill together; text stays solid */
+  --relief-img: url("/assets/footer-relief-moss.svg");
+  --footer-bg: #262E22;      /* moss: matches the frieze, so the relief flows into the footer */
+  --footer-ink: #F2EBE0;
+  --footer-action: #C28227;
+  position: relative;
+  isolation: isolate;
+  padding-top: var(--relief-h);
+  color: var(--footer-ink);
+}
+/* relief + fill live on a layer behind the content, so opacity never touches the text */
+.site-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: var(--relief-opacity);
+  background:
+    var(--relief-img) center top / calc(var(--relief-h) * 9.6) var(--relief-h) repeat-x,
+    linear-gradient(to bottom, transparent calc(var(--relief-h) - 1px), var(--footer-bg) 0);
+  /* the page's own #161210 shows through the sky above the lotuses */
+}
+
+.footer-inner {
+  width: min(1126px, 100% - 2 * max(5vw, 16px));
+  margin: 0 auto;
+  padding: 26px 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.footer-links { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+.footer-links a { color: rgba(242, 235, 224, 0.78); text-decoration: none; transition: color .2s; }
+.footer-links a:hover,
+.footer-links a:focus-visible { color: var(--footer-action); }
+.footer-links svg { width: 22px; height: 22px; display: block; }
+.footer-mail { font: 400 15px/1 Lato, sans-serif; letter-spacing: .02em; }
+.footer-copy { margin: 0; font: 400 13.5px/1.4 Lato, sans-serif; color: rgba(242, 235, 224, 0.58); }
+
+/* Champagne variant: swap the asset and invert the ink */
+.site-footer.is-champagne {
+  --relief-img: url("/assets/footer-relief-champagne.svg");
+  --footer-bg: #F2EBE0;
+  --footer-ink: #161210;
+}
+.site-footer.is-champagne .footer-links a { color: rgba(22, 18, 16, 0.8); }
+.site-footer.is-champagne .footer-copy { color: rgba(22, 18, 16, 0.6); }
+
+/* Tablet & phone: a smaller relief, stacked footer row */
+@media (max-width: 900px) {
+  .site-footer { --relief-h: 112px; }
+}
+@media (max-width: 600px) {
+  .site-footer { --relief-h: 90px; }
+  .footer-inner { flex-direction: column; align-items: flex-start; }
+}

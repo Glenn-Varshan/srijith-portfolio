@@ -50,8 +50,8 @@ export default function Navbar() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
         solidBackground
-          ? "border-b border-white/10 bg-bg/95 shadow-lg backdrop-blur-md"
-          : "border-b border-white/10 bg-transparent"
+          ? "bg-bg/85 shadow-lg shadow-black/10 backdrop-blur-xl"
+          : "bg-transparent"
       }`}
     >
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 lg:px-12">

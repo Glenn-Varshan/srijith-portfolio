@@ -186,9 +186,8 @@ export default function PressPage() {
       </section>
 
       {/* PHOTO GALLERY */}
-      <section className="mx-auto mb-28 mt-24 w-full max-w-5xl md:mb-36">
-        <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
-          <div>
+              <section className="mx-auto mb-28 mt-24 w-full max-w-4xl px-6 md:mb-36 md:px-6">
+          <div className="mb-12">
             <h2 className="mt-4 font-heading text-3xl md:text-5xl">
               Photo Gallery
             </h2>
@@ -198,42 +197,35 @@ export default function PressPage() {
             </p>
           </div>
 
-          <p className="text-xs tracking-widest text-ink">
-            {String(activeImage + 1).padStart(2, "0")} /{" "}
-            {String(galleryImages.length).padStart(2, "0")}
-          </p>
-        </div>
-
-        {/* MAIN CAROUSEL */}
-        <div className="relative overflow-hidden bg-deep">
-          <div className="relative aspect-[4/3] md:aspect-[16/9]">
+          {/* MAIN CAROUSEL */}
+          <div className="relative mx-auto w-full max-w-4xl">
             <Image
               key={galleryImages[activeImage].src}
               src={galleryImages[activeImage].src}
               alt={galleryImages[activeImage].alt}
-              fill
+              width={1600}
+              height={1200}
               priority
-              sizes="(max-width: 768px) 100vw, 90vw"
-              className="object-contain"
+              sizes="(max-width: 768px) 100vw, 896px"
+              className="block h-auto w-full object-contain"
             />
+
+            <button
+              onClick={previousImage}
+              aria-label="Previous photograph"
+              className="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-black/50 transition-colors hover:bg-accent hover:text-bg md:left-6"
+            >
+              <ChevronLeft size={23} />
+            </button>
+
+            <button
+              onClick={nextImage}
+              aria-label="Next photograph"
+              className="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-black/50 transition-colors hover:bg-accent hover:text-bg md:right-6"
+            >
+              <ChevronRight size={23} />
+            </button>
           </div>
-
-          <button
-            onClick={previousImage}
-            aria-label="Previous photograph"
-            className="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-black/50 transition-colors hover:bg-accent hover:text-bg md:left-6"
-          >
-            <ChevronLeft size={23} />
-          </button>
-
-          <button
-            onClick={nextImage}
-            aria-label="Next photograph"
-            className="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-black/50 transition-colors hover:bg-accent hover:text-bg md:right-6"
-          >
-            <ChevronRight size={23} />
-          </button>
-        </div>
 
         {/* CAPTION AND INDICATORS */}
         <div className="mt-5 flex items-center justify-between">
@@ -247,6 +239,7 @@ export default function PressPage() {
                 key={image.src}
                 onClick={() => setActiveImage(index)}
                 aria-label={`View photograph ${index + 1}`}
+                aria-current={activeImage === index ? "true" : undefined}
                 className={`h-1.5 w-6 transition-colors ${
                   activeImage === index
                     ? "bg-accent"
@@ -256,7 +249,7 @@ export default function PressPage() {
             ))}
           </div>
         </div>
-      </section>
+        </section>
 
       {/* ENQUIRIES */}
       <section className="px-6 pb-28 pt-4 md:px-16">
