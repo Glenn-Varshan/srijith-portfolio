@@ -15,7 +15,7 @@ export default function AboutPage() {
 
 
 {/* ARTIST INTRODUCTION */}
-<section className="px-5 pb-20 pt-36 md:px-12">
+<section className="px-5 pb-20 pt-10 md:px-12 md:pt-14">
 
   {/* ARTIST PHOTOGRAPH */}
     <div className="relative mx-auto w-full max-w-[1100px]">

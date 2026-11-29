@@ -37,3 +37,13 @@ body {
     transparent 100%
   );
 }
+
+/* Height of the sticky header (104px / 110px on lg, plus its 1px border) */
+:root {
+  --header-height: 105px;
+}
+@media (min-width: 1024px) {
+  :root {
+    --header-height: 111px;
+  }
+}

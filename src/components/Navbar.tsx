@@ -72,7 +72,7 @@ export default function Navbar() {
                 href={item.href}
                 onClick={item.href === "/" ? handleHomeClick : undefined}
                 aria-current={active ? "page" : undefined}
-                className={`relative py-2 text-[11px] font-medium uppercase tracking-[0.17em] transition-colors duration-300 after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:bg-accent after:transition-transform after:duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent ${
+                className={`relative py-2 text-[14px] font-medium uppercase tracking-[0.17em] transition-colors duration-300 after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:bg-accent after:transition-transform after:duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent ${
                   active
                     ? "text-ink after:scale-x-100"
                     : "text-muted hover:text-ink after:scale-x-0 hover:after:scale-x-100"
