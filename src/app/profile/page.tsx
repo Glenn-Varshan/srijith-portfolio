@@ -42,7 +42,7 @@ export default function AboutPage() {
     </div>
 
   {/* OVERLAPPING BIOGRAPHY PANEL */}
-  <div className="relative z-10 mx-auto -mt-16 w-[92%] max-w-[850px] rounded-[2.5rem] bg-ink px-6 py-10 text-bg shadow-[0_0_70px_10px_rgba(242,235,224,0.16)] md:-mt-24 md:rounded-[3.5rem] md:px-16 md:py-14">
+  <div className="relative z-10 mx-auto -mt-16 w-[92%] max-w-[850px] rounded-[2.5rem] bg-[#e8dfcf] px-6 py-10 text-bg md:-mt-24 md:rounded-[3.5rem] md:px-16 md:py-14">
 
     <div className="text-center">
       <p className="text-xs tracking-[0.35em] text-bg/80">

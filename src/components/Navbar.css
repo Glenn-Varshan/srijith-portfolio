@@ -8,19 +8,14 @@
   background-image: url("/assets/torana-header-gold.svg");
   background-position: center top;
   background-repeat: no-repeat;
-  background-size: 1920px 150px;
+  background-size: 100% auto; /* the whole gateway always spans the full width */
   border-bottom: 1px solid rgba(194, 130, 39, 0.25);
   box-shadow: 0 8px 28px rgba(0, 0, 0, 0.16);
 }
 
-@media (max-width: 900px) {
+/* Phones: a narrower gateway (600 units wide) so both pillars and swans stay in view */
+@media (max-width: 640px) {
   .site-header {
-    background-size: 1080px 112.5px;
-  }
-}
-
-@media (max-width: 600px) {
-  .site-header {
-    background-size: 900px 93.75px;
+    background-image: url("/assets/torana-header-gold-mobile.svg");
   }
 }

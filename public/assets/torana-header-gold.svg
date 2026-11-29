@@ -120,7 +120,7 @@
     </g>
   </defs>
 
-  <g class="tw-art" opacity="0.14" mask="url(#tw-mask)">
+  <g class="tw-art" opacity="0.2" mask="url(#tw-mask)">
     <!-- Lintel: continuous moldings, lotus & dentil friezes spanning the full width -->
     <g id="tw-lintel">
       <path stroke-width="0.85" d="M16 18H1904M16 36H1904M16 58H1904"/>
