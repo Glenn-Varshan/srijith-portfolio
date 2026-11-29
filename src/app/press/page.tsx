@@ -20,13 +20,13 @@ const galleryImages = [
   },
   {
     src: "/press/gallery/photo-2.JPG",
-    fit: "contain",
+    position: "center 74%",
     alt: "Srijith Poosarla at Samvād, Black Box Theatre, Ashoka University, November 2025",
     caption: "Samvād | Black Box Theatre | Ashoka University (Nov 2025)",
   },
   {
     src: "/press/gallery/photo-3.JPG",
-    fit: "contain",
+    position: "center 50%",
     alt: "Srijith Poosarla at the Battle of Bands Finals, Amphitheatre, Ashoka University, April 2026",
     caption: "Battle of Bands Finals | Amphitheatre | Ashoka University (Apr 2026)",
   },
@@ -201,20 +201,9 @@ export default function PressPage() {
 
           {/* MAIN CAROUSEL */}
           <div className="group relative mx-auto w-full max-w-4xl">
-            {/* Fixed frame, same size for every photo. Landscape photos fill it;
-                portrait photos are shown whole over a blurred copy of themselves */}
-            <div className="relative aspect-[4/3] w-full overflow-hidden bg-deep md:aspect-[3/2]">
-              {galleryImages[activeImage].fit === "contain" && (
-                <Image
-                  key={galleryImages[activeImage].src + "-bg"}
-                  src={galleryImages[activeImage].src}
-                  alt=""
-                  aria-hidden="true"
-                  fill
-                  sizes="64px"
-                  className="scale-125 object-cover blur-2xl brightness-[0.55]"
-                />
-              )}
+            {/* Same-size frame; every photo fills it completely (no bars, no blur).
+                Portrait photos use a focal point so the instrument stays in view. */}
+            <div className="relative aspect-[5/4] w-full overflow-hidden">
               <Image
                 key={galleryImages[activeImage].src}
                 src={galleryImages[activeImage].src}
@@ -222,11 +211,10 @@ export default function PressPage() {
                 fill
                 priority
                 sizes="(max-width: 768px) 100vw, 896px"
-                className={
-                  galleryImages[activeImage].fit === "contain"
-                    ? "object-contain object-center"
-                    : "object-cover object-center"
-                }
+                className="object-cover"
+                style={{
+                  objectPosition: galleryImages[activeImage].position ?? "center",
+                }}
               />
             </div>
 
