@@ -1,0 +1,26 @@
+/* Torana header treatment */
+.site-header {
+  position: sticky;
+  isolation: isolate;
+  overflow: visible;
+  color: var(--color-ink, #f2ebe0);
+  background-color: #161210;
+  background-image: url("/assets/torana-header-gold.svg");
+  background-position: center top;
+  background-repeat: no-repeat;
+  background-size: 1440px 150px;
+  border-bottom: 1px solid rgba(197, 160, 89, 0.2);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.16);
+}
+
+@media (max-width: 900px) {
+  .site-header {
+    background-size: 1080px 112.5px;
+  }
+}
+
+@media (max-width: 600px) {
+  .site-header {
+    background-size: 900px 93.75px;
+  }
+}

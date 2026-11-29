@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 
+import type { CSSProperties } from "react";
+
 const explore = [
   {
     title: "Profile",
@@ -32,7 +34,7 @@ const venues = [
   "Carnatica",
 ];
 
-const delay = (s: string) => ({ "--d": s }) as React.CSSProperties;
+const delay = (s: string) => ({ "--d": s }) as CSSProperties;
 
 export default function Home() {
   return (
@@ -50,19 +52,18 @@ export default function Home() {
       `}</style>
 
       {/* HERO */}
-      <section className="relative flex min-h-screen flex-col items-center justify-end overflow-hidden px-6 pb-24 pt-32 text-center md:pb-32">
-        <div className="hero-zoom absolute inset-0">
+      <section className="relative flex min-h-[calc(100svh-var(--header-height,104px))] flex-col items-center justify-end overflow-hidden px-6 pb-24 pt-16 text-center md:pb-32 lg:min-h-[calc(100svh-var(--header-height,116px))]">
+        <div className="absolute inset-0">
           <Image
             src="/images/home.jpg"
             alt="Srijith Poosarla performing on the mandolin"
             fill
             priority
             sizes="100vw"
-            className="object-cover object-center"
+            className="object-cover object-[center_1%]"
           />
         </div>
         <div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/50 via-30% to-transparent to-65%" />
-        <div className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-deep/60 to-transparent" />
 
         <div className="relative z-10 flex flex-col items-center">
           <h1
@@ -160,7 +161,7 @@ export default function Home() {
               {venues.map((v) => (
                 <li
                   key={v}
-                 className="rounded-lg border border-line bg-panel px-5 py-2.5 font-heading text-ink text-bg md:text-xl"
+                 className="rounded-lg border border-line bg-panel px-5 py-2.5 font-heading text-ink md:text-xl"
                 >
                   {v}
                 </li>
