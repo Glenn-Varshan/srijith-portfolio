@@ -15,32 +15,34 @@ import {
 const galleryImages = [
   {
     src: "/press/gallery/photo-1.JPG",
-    alt: "Srijith Poosarla - Artist portrait",
+    alt: "Srijith Poosarla performing at Upstairs With Us, a Carnatic Baithak in Delhi, October 2025",
     caption: "Upstairs With Us | Carnatic Baithak | Delhi (Oct 2025)",
   },
   {
     src: "/press/gallery/photo-2.JPG",
-    alt: "Srijith Poosarla performing",
+    fit: "contain",
+    alt: "Srijith Poosarla at Samvād, Black Box Theatre, Ashoka University, November 2025",
     caption: "Samvād | Black Box Theatre | Ashoka University (Nov 2025)",
   },
   {
     src: "/press/gallery/photo-3.JPG",
-    alt: "Srijith Poosarla with mandolin",
+    fit: "contain",
+    alt: "Srijith Poosarla at the Battle of Bands Finals, Amphitheatre, Ashoka University, April 2026",
     caption: "Battle of Bands Finals | Amphitheatre | Ashoka University (Apr 2026)",
   },
   {
     src: "/press/gallery/photo-4.JPG",
-    alt: "Srijith Poosarla at a concert",
+    alt: "Srijith Poosarla performing at the EMBO Neuroscience of Sleep Conference, India Habitat Centre, New Delhi, March 2025",
     caption: "EMBO Neuroscience of Sleep Conference | India Habitat Centre, New Delhi (Mar 2025)",
   },
   {
     src: "/press/gallery/photo-5.JPG",
-    alt: "Srijith Poosarla professional photograph",
-    caption: "Alankar Showcase | Dr Reddy's Auditorium | Ashoka University(Apr 2026)",
+    alt: "Srijith Poosarla at the Alankar Showcase, Dr Reddy's Auditorium, Ashoka University, April 2026",
+    caption: "Alankar Showcase | Dr Reddy's Auditorium | Ashoka University (Apr 2026)",
   },
-    {
+  {
     src: "/press/gallery/photo-6.JPG",
-    alt: "Srijith Poosarla professional photograph",
+    alt: "Srijith Poosarla at the BraiNDy Cognitive Neuroscience Conference, Black Box Theatre, Ashoka University, December 2024",
     caption: "BraiNDy Cognitive Neuroscience Conference | Black Box Theatre | Ashoka University (Dec 2024)",
   },
 ];
@@ -198,32 +200,50 @@ export default function PressPage() {
           </div>
 
           {/* MAIN CAROUSEL */}
-          <div className="relative mx-auto w-full max-w-4xl">
-            <Image
-              key={galleryImages[activeImage].src}
-              src={galleryImages[activeImage].src}
-              alt={galleryImages[activeImage].alt}
-              width={1600}
-              height={1200}
-              priority
-              sizes="(max-width: 768px) 100vw, 896px"
-              className="block h-auto w-full object-contain"
-            />
+          <div className="group relative mx-auto w-full max-w-4xl">
+            {/* Fixed frame, same size for every photo. Landscape photos fill it;
+                portrait photos are shown whole over a blurred copy of themselves */}
+            <div className="relative aspect-[4/3] w-full overflow-hidden bg-deep md:aspect-[3/2]">
+              {galleryImages[activeImage].fit === "contain" && (
+                <Image
+                  key={galleryImages[activeImage].src + "-bg"}
+                  src={galleryImages[activeImage].src}
+                  alt=""
+                  aria-hidden="true"
+                  fill
+                  sizes="64px"
+                  className="scale-125 object-cover blur-2xl brightness-[0.55]"
+                />
+              )}
+              <Image
+                key={galleryImages[activeImage].src}
+                src={galleryImages[activeImage].src}
+                alt={galleryImages[activeImage].alt}
+                fill
+                priority
+                sizes="(max-width: 768px) 100vw, 896px"
+                className={
+                  galleryImages[activeImage].fit === "contain"
+                    ? "object-contain object-center"
+                    : "object-cover object-center"
+                }
+              />
+            </div>
 
             <button
               onClick={previousImage}
               aria-label="Previous photograph"
-              className="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-black/50 transition-colors hover:bg-accent hover:text-bg md:left-6"
+              className="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/25 text-white/80 opacity-60 transition-all duration-300 hover:bg-accent hover:text-bg hover:opacity-100 focus-visible:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent md:opacity-0 md:group-hover:opacity-100 md:left-6"
             >
-              <ChevronLeft size={23} />
+              <ChevronLeft size={20} />
             </button>
 
             <button
               onClick={nextImage}
               aria-label="Next photograph"
-              className="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-black/50 transition-colors hover:bg-accent hover:text-bg md:right-6"
+              className="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/25 text-white/80 opacity-60 transition-all duration-300 hover:bg-accent hover:text-bg hover:opacity-100 focus-visible:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent md:opacity-0 md:group-hover:opacity-100 md:right-6"
             >
-              <ChevronRight size={23} />
+              <ChevronRight size={20} />
             </button>
           </div>
 
