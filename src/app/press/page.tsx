@@ -16,32 +16,32 @@ const galleryImages = [
   {
     src: "/press/gallery/photo-1.JPG",
     alt: "Srijith Poosarla - Artist portrait",
-    caption: "Artist Portrait",
+    caption: "Upstairs With Us | Carnatic Baithak | Delhi (Oct 2025)",
   },
   {
     src: "/press/gallery/photo-2.JPG",
     alt: "Srijith Poosarla performing",
-    caption: "Live Performance",
+    caption: "Samvād | Black Box Theatre | Ashoka University (Nov 2025)",
   },
   {
     src: "/press/gallery/photo-3.JPG",
     alt: "Srijith Poosarla with mandolin",
-    caption: "Artist Photograph",
+    caption: "Battle of Bands Finals | Amphitheatre | Ashoka University (Apr 2026)",
   },
   {
     src: "/press/gallery/photo-4.JPG",
     alt: "Srijith Poosarla at a concert",
-    caption: "On Stage",
+    caption: "EMBO Neuroscience of Sleep Conference | India Habitat Centre, New Delhi (Mar 2025)",
   },
   {
     src: "/press/gallery/photo-5.JPG",
     alt: "Srijith Poosarla professional photograph",
-    caption: "Behind the Music",
+    caption: "Alankar Showcase | Dr Reddy's Auditorium | Ashoka University(Apr 2026)",
   },
     {
     src: "/press/gallery/photo-6.JPG",
     alt: "Srijith Poosarla professional photograph",
-    caption: "With the team",
+    caption: "BraiNDy Cognitive Neuroscience Conference | Black Box Theatre | Ashoka University (Dec 2024)",
   },
 ];
 
