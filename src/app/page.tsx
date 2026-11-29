@@ -64,6 +64,8 @@ export default function Home() {
             className="object-cover object-[center_1%]"
           />
         </div>
+        {/* Espresso tint over the whole photo */}
+        <div className="absolute inset-0 bg-bg/55" />
         <div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/50 via-30% to-transparent to-65%" />
 
         <div className="relative z-10 flex flex-col items-center">
