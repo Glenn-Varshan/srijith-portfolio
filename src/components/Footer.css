@@ -64,3 +64,11 @@
   .site-footer { --relief-h: 90px; }
   .footer-inner { flex-direction: column; align-items: flex-start; }
 }
+.footer-mark {
+  display: inline-flex;
+  margin-right: 0.75rem;
+}
+.footer-mark img {
+  height: 44px;
+  width: auto;
+}

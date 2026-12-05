@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import "./Navbar.css";
@@ -57,9 +58,19 @@ export default function Navbar() {
         <Link
           href="/"
           onClick={handleHomeClick}
-          className="shrink-0 font-heading text-lg font-semibold tracking-[0.13em] text-ink transition-colors hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:text-2xl"
+          className="flex shrink-0 items-center gap-2 font-heading text-lg font-semibold sm:gap-3 tracking-[0.13em] text-ink transition-colors hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:text-2xl"
         >
-          SRIJITH<span className="text-muted"> POOSARLA</span>
+          <Image
+            src="/logo/logo-champagne.png"
+            alt=""
+            width={334}
+            height={360}
+            priority
+            className="h-10 w-auto md:h-14"
+          />
+          <span>
+            SRIJITH<span className="text-muted"> POOSARLA</span>
+          </span>
         </Link>
 
         <div className="hidden items-center gap-7 md:flex lg:gap-9">

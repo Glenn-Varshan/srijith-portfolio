@@ -95,6 +95,14 @@ export default function AboutPage() {
         The two fields sit close to his music: how the mind responds to rhythm, structure and emotion, and why a raga can change the mood of a room.
         He has taken this interest to the stage, performing at neuroscience and sleep science conferences and opening talks that bring music and science together.
       </p>
+
+      <Image
+        src="/logo/name-coffee.png"
+        alt="Srijith Poosarla signature"
+        width={600}
+        height={279}
+        className="mt-12 h-auto w-40 md:w-48"
+      />
     </div>
 
   </div>

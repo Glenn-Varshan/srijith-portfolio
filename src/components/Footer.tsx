@@ -7,6 +7,9 @@ import {
   SiFacebook,
 } from "react-icons/si";
 
+import Image from "next/image";
+import Link from "next/link";
+
 import "./Footer.css";
 
 const socialLinks = [
@@ -37,6 +40,10 @@ export default function Footer() {
           className="footer-links"
           aria-label="Social and contact"
         >
+          <Link href="/" className="footer-mark" aria-label="Srijith Poosarla home">
+            <Image src="/logo/logo-champagne.png" alt="" width={334} height={360} />
+          </Link>
+
           {socialLinks.map((social) => {
             const Icon = social.icon;
 

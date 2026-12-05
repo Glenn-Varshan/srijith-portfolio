@@ -70,6 +70,13 @@ const downloads = [
     icon: Images,
   },
   {
+    title: "Logos",
+    description: "Logo, signature and combined versions in four colours.",
+    format: "ZIP ARCHIVE",
+    href: "/press/srijith-logos.zip",
+    icon: Images,
+  },
+  {
     title: "Full Press Kit",
     description: "All official press materials in one convenient archive.",
     format: "ZIP ARCHIVE",
